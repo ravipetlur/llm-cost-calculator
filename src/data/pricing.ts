@@ -16,15 +16,15 @@ import type { LLMModel, STTModel, TTSModel } from '../types'
  * roughly $0.0001–0.002/min extra depending on the model.
  *
  * Sarvam quotes INR-native prices (kept in notes); USD figures are
- * converted at 95.3 INR/USD (early-July 2026 spot).
+ * converted at 95.3 INR/USD (spot was 95.35 on 2026-08-08).
  */
-export const PRICING_AS_OF = '2026-07-15'
+export const PRICING_AS_OF = '2026-08-08'
 
 export const LLM_MODELS: LLMModel[] = [
   // OpenAI — https://developers.openai.com/api/docs/pricing
   { id: 'openai-gpt-5-6-sol', provider: 'OpenAI', name: 'GPT-5.6 Sol', inputPerM: 5, outputPerM: 30, cachedInputPerM: 0.5, notes: 'Current flagship (gpt-5.6 alias); 1M-token context', sourceUrl: 'https://developers.openai.com/api/docs/models/gpt-5.6-sol' },
-  { id: 'openai-gpt-5-6-terra', provider: 'OpenAI', name: 'GPT-5.6 Terra', inputPerM: 2.5, outputPerM: 15, cachedInputPerM: 0.25, notes: 'Mid-tier of the 5.6 family; 1M-token context', sourceUrl: 'https://developers.openai.com/api/docs/models/gpt-5.6-terra' },
-  { id: 'openai-gpt-5-6-luna', provider: 'OpenAI', name: 'GPT-5.6 Luna', inputPerM: 1, outputPerM: 6, cachedInputPerM: 0.1, notes: 'High-volume tier of the 5.6 family; 1M-token context', sourceUrl: 'https://developers.openai.com/api/docs/models/gpt-5.6-luna' },
+  { id: 'openai-gpt-5-6-terra', provider: 'OpenAI', name: 'GPT-5.6 Terra', inputPerM: 2, outputPerM: 12, cachedInputPerM: 0.2, notes: 'Mid-tier of the 5.6 family; 1M-token context; 20% price cut 2026-07-30', sourceUrl: 'https://developers.openai.com/api/docs/models/gpt-5.6-terra' },
+  { id: 'openai-gpt-5-6-luna', provider: 'OpenAI', name: 'GPT-5.6 Luna', inputPerM: 0.2, outputPerM: 1.2, cachedInputPerM: 0.02, notes: 'High-volume tier of the 5.6 family; 1M-token context; 80% price cut 2026-07-30', sourceUrl: 'https://developers.openai.com/api/docs/models/gpt-5.6-luna' },
   { id: 'openai-gpt-5-5', provider: 'OpenAI', name: 'GPT-5.5', inputPerM: 5, outputPerM: 30, cachedInputPerM: 0.5, notes: 'Superseded as flagship by GPT-5.6 Sol; same rates', sourceUrl: 'https://developers.openai.com/api/docs/pricing' },
   { id: 'openai-gpt-5-5-pro', provider: 'OpenAI', name: 'GPT-5.5 pro', inputPerM: 30, outputPerM: 180, sourceUrl: 'https://developers.openai.com/api/docs/pricing' },
   { id: 'openai-gpt-5-4', provider: 'OpenAI', name: 'GPT-5.4', inputPerM: 2.5, outputPerM: 15, cachedInputPerM: 0.25, sourceUrl: 'https://developers.openai.com/api/docs/pricing' },
@@ -44,12 +44,11 @@ export const LLM_MODELS: LLMModel[] = [
   { id: 'openai-o3', provider: 'OpenAI', name: 'o3', inputPerM: 2, outputPerM: 8, cachedInputPerM: 0.5, notes: 'API shutdown 2026-12-11', sourceUrl: 'https://developers.openai.com/api/docs/models/o3' },
   { id: 'openai-o3-pro', provider: 'OpenAI', name: 'o3-pro', inputPerM: 20, outputPerM: 80, notes: 'API shutdown 2026-12-11', sourceUrl: 'https://developers.openai.com/api/docs/models/o3-pro' },
   { id: 'openai-o4-mini', provider: 'OpenAI', name: 'o4-mini', inputPerM: 1.1, outputPerM: 4.4, cachedInputPerM: 0.275, notes: 'API shutdown 2026-10-23', sourceUrl: 'https://developers.openai.com/api/docs/models/o4-mini' },
-  { id: 'openai-o3-deep-research', provider: 'OpenAI', name: 'o3-deep-research', inputPerM: 10, outputPerM: 40, cachedInputPerM: 2.5, notes: 'Deep-research model; API shutdown 2026-07-23', sourceUrl: 'https://developers.openai.com/api/docs/models/o3-deep-research' },
-  { id: 'openai-o4-mini-deep-research', provider: 'OpenAI', name: 'o4-mini-deep-research', inputPerM: 2, outputPerM: 8, cachedInputPerM: 0.5, notes: 'Deep-research model; API shutdown 2026-07-23', sourceUrl: 'https://developers.openai.com/api/docs/models/o4-mini-deep-research' },
-  { id: 'openai-computer-use-preview', provider: 'OpenAI', name: 'computer-use-preview', inputPerM: 3, outputPerM: 12, preview: true, notes: 'Computer-use agent model; API shutdown 2026-07-23', sourceUrl: 'https://developers.openai.com/api/docs/models/computer-use-preview' },
 
   // Google Gemini — https://ai.google.dev/gemini-api/docs/pricing (paid tier, text; base ≤200k tier)
+  { id: 'google-gemini-3-6-flash', provider: 'Google Gemini', name: 'Gemini 3.6 Flash', inputPerM: 1.5, outputPerM: 7.5, cachedInputPerM: 0.15, notes: 'Newest Flash; cheaper output than 3.5 Flash', sourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing' },
   { id: 'google-gemini-3-5-flash', provider: 'Google Gemini', name: 'Gemini 3.5 Flash', inputPerM: 1.5, outputPerM: 9, cachedInputPerM: 0.15, sourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing' },
+  { id: 'google-gemini-3-5-flash-lite', provider: 'Google Gemini', name: 'Gemini 3.5 Flash-Lite', inputPerM: 0.3, outputPerM: 2.5, cachedInputPerM: 0.03, sourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing' },
   { id: 'google-gemini-omni-flash-preview', provider: 'Google Gemini', name: 'Gemini Omni Flash', inputPerM: 1.5, outputPerM: 9, preview: true, notes: 'Omni multimodal; video output $17.50/1M priced separately', sourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing' },
   { id: 'google-gemini-3-1-pro-preview', preview: true, provider: 'Google Gemini', name: 'Gemini 3.1 Pro Preview', inputPerM: 2, outputPerM: 12, cachedInputPerM: 0.2, notes: 'Prompts ≤200k tokens; $4/$18 above', sourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing' },
   { id: 'google-gemini-3-1-flash-lite', provider: 'Google Gemini', name: 'Gemini 3.1 Flash-Lite', inputPerM: 0.25, outputPerM: 1.5, cachedInputPerM: 0.025, sourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing' },
@@ -59,13 +58,41 @@ export const LLM_MODELS: LLMModel[] = [
   { id: 'google-gemini-2-5-flash-lite', provider: 'Google Gemini', name: 'Gemini 2.5 Flash-Lite', inputPerM: 0.1, outputPerM: 0.4, cachedInputPerM: 0.01, sourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing' },
   { id: 'google-gemini-2-5-computer-use-preview', provider: 'Google Gemini', name: 'Gemini 2.5 Computer Use', inputPerM: 1.25, outputPerM: 10, preview: true, notes: 'Browser/computer-use agent; ≤200k tokens, $2.50/$15 above', sourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing' },
 
-  // Groq — https://groq.com/pricing (both Qwen models are Preview on GroqCloud)
-  { id: 'groq-qwen3-6-27b', preview: true, provider: 'Groq', name: 'Qwen 3.6 27B', inputPerM: 0.6, outputPerM: 3, notes: 'Preview model on GroqCloud; ~500 tok/s', sourceUrl: 'https://groq.com/pricing' },
-  { id: 'groq-qwen3-32b', preview: true, provider: 'Groq', name: 'Qwen3 32B', inputPerM: 0.29, outputPerM: 0.59, notes: 'Preview model on GroqCloud', sourceUrl: 'https://groq.com/pricing' },
+  // Anthropic — https://platform.claude.com/docs/en/about-claude/pricing (cache reads 0.1x input; 5-min cache writes billed extra at 1.25x input, not modeled here)
+  { id: 'anthropic-claude-sonnet-5', provider: 'Anthropic', name: 'Claude Sonnet 5', inputPerM: 3, outputPerM: 15, cachedInputPerM: 0.3, notes: 'Standard rate from 2026-09-01; intro $2/$10/$0.20 through 2026-08-31', sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing' },
+  { id: 'anthropic-claude-haiku-4-5', provider: 'Anthropic', name: 'Claude Haiku 4.5', inputPerM: 1, outputPerM: 5, cachedInputPerM: 0.1, notes: 'Cheap tier with strong cache-read economics for repeated system prompts', sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing' },
 
-  // Sarvam AI — https://www.sarvam.ai/api-pricing (INR-native, converted at 95.3)
-  { id: 'sarvam-105b', provider: 'Sarvam', name: 'Sarvam-105B', inputPerM: 0.042, outputPerM: 0.168, cachedInputPerM: 0.026, notes: '₹4 in / ₹16 out / ₹2.5 cached per 1M tokens; flagship', sourceUrl: 'https://www.sarvam.ai/api-pricing' },
-  { id: 'sarvam-30b', provider: 'Sarvam', name: 'Sarvam-30B', inputPerM: 0.026, outputPerM: 0.105, cachedInputPerM: 0.016, notes: '₹2.5 in / ₹10 out / ₹1.5 cached per 1M tokens', sourceUrl: 'https://www.sarvam.ai/api-pricing' },
+  // Cerebras — https://www.cerebras.ai/pricing (fastest inference; caching is free but cached tokens bill at the standard input rate)
+  { id: 'cerebras-gemma-4-31b', provider: 'Cerebras', name: 'Gemma 4 31B', inputPerM: 0.99, outputPerM: 1.49, preview: true, notes: '~1,800 tok/s; multimodal (text+image in); public preview; no prompt caching', sourceUrl: 'https://www.cerebras.ai/pricing' },
+  { id: 'cerebras-gpt-oss-120b', provider: 'Cerebras', name: 'GPT-OSS 120B', inputPerM: 0.35, outputPerM: 0.75, notes: '~3,000 tok/s; production; 131k context on paid tier', sourceUrl: 'https://www.cerebras.ai/pricing' },
+
+  // Groq — https://groq.com/pricing (production models; Qwen is Preview on GroqCloud)
+  { id: 'groq-llama-3-1-8b-instant', provider: 'Groq', name: 'Llama 3.1 8B Instant', inputPerM: 0.05, outputPerM: 0.08, notes: '~560 tok/s; production; 131k context', sourceUrl: 'https://groq.com/pricing' },
+  { id: 'groq-gpt-oss-20b', provider: 'Groq', name: 'GPT-OSS 20B', inputPerM: 0.075, outputPerM: 0.3, notes: '~1,000 tok/s; production', sourceUrl: 'https://groq.com/pricing' },
+  { id: 'groq-gpt-oss-120b', provider: 'Groq', name: 'GPT-OSS 120B', inputPerM: 0.15, outputPerM: 0.6, notes: '~500 tok/s; production', sourceUrl: 'https://groq.com/pricing' },
+  { id: 'groq-qwen3-6-27b', preview: true, provider: 'Groq', name: 'Qwen 3.6 27B', inputPerM: 0.6, outputPerM: 3, notes: 'Preview model on GroqCloud; ~500 tok/s', sourceUrl: 'https://groq.com/pricing' },
+
+  // Together AI — https://www.together.ai/pricing
+  { id: 'together-gpt-oss-20b', provider: 'Together AI', name: 'GPT-OSS 20B', inputPerM: 0.05, outputPerM: 0.2, sourceUrl: 'https://www.together.ai/pricing' },
+  { id: 'together-deepseek-v4-flash', provider: 'Together AI', name: 'DeepSeek V4 Flash', inputPerM: 0.14, outputPerM: 0.28, cachedInputPerM: 0.03, sourceUrl: 'https://www.together.ai/pricing' },
+
+  // Fireworks AI — https://docs.fireworks.ai/serverless/pricing (standard tier; Priority tier costs more for lower latency; batch 50% off)
+  { id: 'fireworks-gpt-oss-20b', provider: 'Fireworks', name: 'GPT-OSS 20B', inputPerM: 0.07, outputPerM: 0.3, cachedInputPerM: 0.035, sourceUrl: 'https://docs.fireworks.ai/serverless/pricing' },
+  { id: 'fireworks-deepseek-v4-flash', provider: 'Fireworks', name: 'DeepSeek V4 Flash', inputPerM: 0.14, outputPerM: 0.28, cachedInputPerM: 0.028, notes: 'Priority tier $0.21/$0.42 for lower latency', sourceUrl: 'https://docs.fireworks.ai/serverless/pricing' },
+
+  // DeepInfra — https://deepinfra.com/pricing (cheapest floor; Priority tier 1.5x for lower latency, Flex 0.8x)
+  { id: 'deepinfra-llama-3-1-8b-turbo', provider: 'DeepInfra', name: 'Llama 3.1 8B Turbo', inputPerM: 0.02, outputPerM: 0.04, sourceUrl: 'https://deepinfra.com/pricing' },
+  { id: 'deepinfra-mistral-nemo-12b', provider: 'DeepInfra', name: 'Mistral Nemo 12B', inputPerM: 0.019, outputPerM: 0.03, notes: 'Cheapest hosted model in this list', sourceUrl: 'https://deepinfra.com/pricing' },
+  { id: 'deepinfra-mistral-small-24b', provider: 'DeepInfra', name: 'Mistral Small 24B', inputPerM: 0.05, outputPerM: 0.08, sourceUrl: 'https://deepinfra.com/pricing' },
+  { id: 'deepinfra-deepseek-v4-flash', provider: 'DeepInfra', name: 'DeepSeek V4 Flash', inputPerM: 0.09, outputPerM: 0.18, cachedInputPerM: 0.018, sourceUrl: 'https://deepinfra.com/pricing' },
+
+  // Mistral — https://mistral.ai/pricing (cached input −90%; batch −50%)
+  { id: 'mistral-ministral-3-8b', provider: 'Mistral', name: 'Ministral 3 8B', inputPerM: 0.15, outputPerM: 0.15, cachedInputPerM: 0.015, sourceUrl: 'https://mistral.ai/pricing' },
+  { id: 'mistral-small-4', provider: 'Mistral', name: 'Mistral Small 4', inputPerM: 0.15, outputPerM: 0.6, cachedInputPerM: 0.015, sourceUrl: 'https://mistral.ai/pricing' },
+
+  // Sarvam AI — https://docs.sarvam.ai/api/getting-started/pricing (INR-native, converted at 95.3; repriced sharply upward and 30B deprecated, Jul/Aug 2026)
+  { id: 'sarvam-105b', provider: 'Sarvam', name: 'Sarvam-105B', inputPerM: 0.307, outputPerM: 0.768, cachedInputPerM: 0.115, notes: '₹29.28 in / ₹73.2 out / ₹10.98 cached per 1M tokens; repriced ~7x up from ₹4/₹16 (Jul 2026)', sourceUrl: 'https://docs.sarvam.ai/api/getting-started/pricing' },
+  { id: 'sarvam-gemma-4-31b', provider: 'Sarvam', name: 'Gemma 4 31B (hosted)', inputPerM: 0.384, outputPerM: 0.96, cachedInputPerM: 0.144, preview: true, notes: '₹36.6 in / ₹91.5 out / ₹13.73 cached per 1M tokens; beta', sourceUrl: 'https://docs.sarvam.ai/api/getting-started/pricing' },
 ]
 
 export const STT_MODELS: STTModel[] = [
@@ -83,14 +110,12 @@ export const STT_MODELS: STTModel[] = [
   { id: 'google-gemini-2-5-flash-stt', provider: 'Google Gemini', name: 'Gemini 2.5 Flash transcription', perMinute: 0.00192, notes: 'Derived: $1.00/1M audio-in tokens; output extra', sourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing' },
   { id: 'google-gemini-2-5-flash-lite-stt', provider: 'Google Gemini', name: 'Gemini 2.5 Flash-Lite transcription', perMinute: 0.000576, notes: 'Derived: $0.30/1M audio-in tokens; output extra', sourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing' },
 
-  // Deepgram — https://deepgram.com/pricing (streaming rates are limited-time promos)
-  { id: 'deepgram-nova-3', provider: 'Deepgram', name: 'Nova-3 (streaming)', perMinute: 0.0048, notes: 'Limited-time promo streaming rate; standard $0.0077/min', sourceUrl: 'https://deepgram.com/pricing' },
-  { id: 'deepgram-nova-3-multilingual', provider: 'Deepgram', name: 'Nova-3 Multilingual (streaming)', perMinute: 0.0058, notes: 'Promo rate; list $0.0092/min; auto language detection', sourceUrl: 'https://deepgram.com/pricing' },
-  { id: 'deepgram-flux', provider: 'Deepgram', name: 'Flux (conversational, English)', perMinute: 0.0065, notes: 'Promo streaming rate; built for voice agents', sourceUrl: 'https://deepgram.com/pricing' },
-  { id: 'deepgram-flux-multilingual', provider: 'Deepgram', name: 'Flux Multilingual (conversational)', perMinute: 0.0078, notes: 'Streaming-only; turn detection + interruption handling', sourceUrl: 'https://deepgram.com/pricing' },
-  { id: 'deepgram-nova-3-prerecorded', provider: 'Deepgram', name: 'Nova-3 (pre-recorded/batch)', perMinute: 0.0043, notes: 'Multilingual pre-recorded $0.0052/min', sourceUrl: 'https://deepgram.com/pricing' },
-  { id: 'deepgram-whisper-cloud', provider: 'Deepgram', name: 'Whisper Large (pre-recorded only)', perMinute: 0.0048, notes: 'Not offered for streaming', sourceUrl: 'https://deepgram.com/pricing' },
-  { id: 'deepgram-nova-2', provider: 'Deepgram', name: 'Nova-2 (streaming, legacy)', perMinute: 0.00583, notes: '$0.35/hr; Deepgram recommends Nova-3 for new projects', sourceUrl: 'https://deepgram.com/pricing' },
+  // Deepgram — https://deepgram.com/pricing (pay-as-you-go rates; cheaper Growth-plan rates in notes; Nova-2 and Whisper delisted Aug 2026)
+  { id: 'deepgram-nova-3', provider: 'Deepgram', name: 'Nova-3 (streaming)', perMinute: 0.0048, notes: 'Pay-as-you-go; Growth plan $0.0042/min', sourceUrl: 'https://deepgram.com/pricing' },
+  { id: 'deepgram-nova-3-multilingual', provider: 'Deepgram', name: 'Nova-3 Multilingual (streaming)', perMinute: 0.0058, notes: 'Pay-as-you-go; Growth plan $0.0050/min; auto language detection', sourceUrl: 'https://deepgram.com/pricing' },
+  { id: 'deepgram-flux', provider: 'Deepgram', name: 'Flux (conversational, English)', perMinute: 0.0065, notes: 'Pay-as-you-go; Growth plan $0.0057/min; built for voice agents', sourceUrl: 'https://deepgram.com/pricing' },
+  { id: 'deepgram-flux-multilingual', provider: 'Deepgram', name: 'Flux Multilingual (conversational)', perMinute: 0.0078, notes: 'Pay-as-you-go; Growth plan $0.0068/min; turn detection + interruption handling', sourceUrl: 'https://deepgram.com/pricing' },
+  { id: 'deepgram-nova-3-prerecorded', provider: 'Deepgram', name: 'Nova-3 (pre-recorded/batch)', perMinute: 0.0043, notes: 'Multilingual pre-recorded $0.0052/min; rate ambiguous on the restructured Aug-2026 pricing page — verify before quoting', sourceUrl: 'https://deepgram.com/pricing' },
 
   // Azure AI Speech — https://azure.microsoft.com/en-us/pricing/details/speech/ (East US)
   { id: 'azure-stt-standard', provider: 'Azure', name: 'Azure STT (standard realtime)', perMinute: 0.0167, notes: '$1.00 per audio hour, East US; commitment tiers cheaper', sourceUrl: 'https://azure.microsoft.com/en-us/pricing/details/speech/' },
@@ -106,7 +131,7 @@ export const STT_MODELS: STTModel[] = [
 
   // Soniox — token-billed; per-minute derived from Soniox's published conversions (30k audio-in + 15k text-out tokens/hr)
   { id: 'soniox-stt-rt-v5', provider: 'Soniox', name: 'stt-rt-v5 (real-time streaming)', perMinute: 0.002, notes: '$0.12/hr exact; diarization, language ID and 60+ language translation bundled', sourceUrl: 'https://soniox.com/pricing' },
-  { id: 'soniox-stt-async-v5', provider: 'Soniox', name: 'stt-async-v5 (batch/file)', perMinute: 0.00163, notes: '$0.0975/hr exact (~$0.10 headline); diarization and translation included', sourceUrl: 'https://soniox.com/pricing' },
+  { id: 'soniox-stt-async-v5', provider: 'Soniox', name: 'stt-async-v5 (batch/file)', perMinute: 0.00167, notes: '$0.10/hr; diarization and translation included', sourceUrl: 'https://soniox.com/pricing' },
 ]
 
 export const TTS_MODELS: TTSModel[] = [
@@ -118,9 +143,9 @@ export const TTS_MODELS: TTSModel[] = [
   { id: 'elevenlabs-flash', provider: 'ElevenLabs', name: 'ElevenLabs Flash / Turbo', per1kChars: 0.05, notes: 'Flat $0.05/1k API rate at every plan tier (billed in USD, not credits)', sourceUrl: 'https://elevenlabs.io/pricing/api' },
   { id: 'elevenlabs-multilingual', provider: 'ElevenLabs', name: 'ElevenLabs Multilingual v2/v3', per1kChars: 0.1, notes: 'Flat $0.10/1k API rate at every plan tier; Eleven v3 same rate', sourceUrl: 'https://elevenlabs.io/pricing/api' },
 
-  // Cartesia — effective Scale-plan rates (1 credit/char)
-  { id: 'cartesia-sonic', provider: 'Cartesia', name: 'Cartesia Sonic 3.5', per1kChars: 0.0374, notes: 'Scale plan effective rate ($299/mo ÷ 8M credits); Pro $0.05/1k', sourceUrl: 'https://www.cartesia.ai/pricing' },
-  { id: 'cartesia-sonic-turbo', provider: 'Cartesia', name: 'Cartesia Sonic Turbo', per1kChars: 0.0374, notes: 'Ultra-low latency (~40ms); same 1 credit/char rate as Sonic 3.5', sourceUrl: 'https://www.cartesia.ai/pricing' },
+  // Cartesia — effective Scale-plan rates (1 credit/char); plans reshuffled Aug 2026: Pro $5/mo (100k credits), new Startup $49/mo (1.25M ≈ $0.0392/1k)
+  { id: 'cartesia-sonic', provider: 'Cartesia', name: 'Cartesia Sonic 3.5', per1kChars: 0.0374, notes: 'Scale plan effective rate ($299/mo ÷ 8M credits); Startup ~$0.0392/1k, Pro $0.05/1k', sourceUrl: 'https://www.cartesia.ai/pricing' },
+  { id: 'cartesia-sonic-turbo', provider: 'Cartesia', name: 'Cartesia Sonic Turbo', per1kChars: 0.0374, notes: 'Ultra-low latency (~40ms); same 1 credit/char rate as Sonic 3.5; no longer shown on the Aug-2026 pricing page — verify availability', sourceUrl: 'https://www.cartesia.ai/pricing' },
 
   // Gemini TTS — token-billed; effective $/1k chars derived (see file header)
   { id: 'google-gemini-3-1-flash-tts-preview', provider: 'Google Gemini', name: 'Gemini 3.1 Flash TTS', per1kChars: 0.0336, preview: true, notes: 'Derived: $1/1M text-in + $20/1M audio-out tokens; batch mode 50% off', sourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing' },
