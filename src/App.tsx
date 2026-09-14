@@ -125,8 +125,8 @@ export default function App() {
       </main>
 
       <footer className="mx-auto max-w-7xl px-6 pb-8 text-[11px] text-slate-400">
-        Estimates only. All prices are public pay-as-you-go list rates unless overridden in Settings — verify against
-        your provider contracts before quoting a customer.
+        Estimates only. Defaults use public API rates, with subscription and token-based estimates where noted.
+        Check model notes for discounts, shutdown dates and billing assumptions; use Settings for your contracted rates.
       </footer>
 
       <SettingsPane

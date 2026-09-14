@@ -107,7 +107,7 @@ export function SettingsPane({ open, onClose, overrides, onOverrides, usdInr, on
                         {o && <CustomBadge />}
                       </div>
                       <div className="text-[11px] text-slate-400">
-                        {m.provider} · list ${m.inputPerM} in / ${m.outputPerM} out
+                        {m.provider} · list ${m.inputPerM} in / ${m.outputPerM} out{m.notes ? ` · ${m.notes}` : ''}
                       </div>
                     </div>
                     <PriceInput label="in" value={o?.inputPerM} placeholder={m.inputPerM} onChange={(v) => setLLM(m.id, 'inputPerM', v)} />
