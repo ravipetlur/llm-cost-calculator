@@ -6,6 +6,7 @@ import { SettingsPane } from './components/SettingsPane'
 import { UseCaseStrip } from './components/UseCaseStrip'
 import { DEFAULT_SELECTION, LLM_MODELS, PRICING_AS_OF, STT_MODELS, TTS_MODELS } from './data/pricing'
 import { calculate } from './lib/calc'
+import { isAvailable } from './lib/lifecycle'
 import { buildShareUrl } from './lib/share'
 import { useStoredState } from './lib/store'
 import type { PriceOverrides } from './types'
@@ -25,12 +26,12 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  // apply price overrides on top of list prices
-  const llms = LLM_MODELS.map((m) => ({ ...m, ...overrides.llm[m.id] }))
-  const stts = STT_MODELS.map((m) => ({ ...m, ...overrides.stt[m.id] }))
-  const ttss = TTS_MODELS.map((m) => ({ ...m, ...overrides.tts[m.id] }))
+  // drop models past their shutdown date, then apply price overrides on top of list prices
+  const llms = LLM_MODELS.filter((m) => isAvailable(m)).map((m) => ({ ...m, ...overrides.llm[m.id] }))
+  const stts = STT_MODELS.filter((m) => isAvailable(m)).map((m) => ({ ...m, ...overrides.stt[m.id] }))
+  const ttss = TTS_MODELS.filter((m) => isAvailable(m)).map((m) => ({ ...m, ...overrides.tts[m.id] }))
 
-  // fall back to defaults if a stored id no longer exists after a pricing update
+  // fall back to defaults if a stored id no longer exists (removed or retired) after a pricing update
   const llm = llms.find((m) => m.id === selection.llmId) ?? llms.find((m) => m.id === DEFAULT_SELECTION.llmId) ?? llms[0]
   const stt = stts.find((m) => m.id === selection.sttId) ?? stts.find((m) => m.id === DEFAULT_SELECTION.sttId) ?? stts[0]
   const tts = ttss.find((m) => m.id === selection.ttsId) ?? ttss.find((m) => m.id === DEFAULT_SELECTION.ttsId) ?? ttss[0]

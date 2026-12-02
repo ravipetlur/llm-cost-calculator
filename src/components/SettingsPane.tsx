@@ -1,4 +1,5 @@
 import { LLM_MODELS, PRICING_AS_OF, STT_MODELS, TTS_MODELS } from '../data/pricing'
+import { isAvailable } from '../lib/lifecycle'
 import type { PriceOverrides } from '../types'
 import { EMPTY_OVERRIDES } from '../types'
 import { CustomBadge, PreviewBadge } from './fields'
@@ -96,7 +97,7 @@ export function SettingsPane({ open, onClose, overrides, onOverrides, usdInr, on
               LLM — $ per 1M tokens
             </h3>
             <div className="divide-y divide-slate-100 rounded-lg border border-slate-200">
-              {LLM_MODELS.map((m) => {
+              {LLM_MODELS.filter((m) => isAvailable(m)).map((m) => {
                 const o = overrides.llm[m.id]
                 return (
                   <div key={m.id} className="flex items-center gap-3 px-3 py-2.5">
@@ -123,7 +124,7 @@ export function SettingsPane({ open, onClose, overrides, onOverrides, usdInr, on
               STT — $ per minute of audio
             </h3>
             <div className="divide-y divide-slate-100 rounded-lg border border-slate-200">
-              {STT_MODELS.map((m) => {
+              {STT_MODELS.filter((m) => isAvailable(m)).map((m) => {
                 const o = overrides.stt[m.id]
                 return (
                   <div key={m.id} className="flex items-center gap-3 px-3 py-2.5">
@@ -149,7 +150,7 @@ export function SettingsPane({ open, onClose, overrides, onOverrides, usdInr, on
               TTS — $ per 1k characters
             </h3>
             <div className="divide-y divide-slate-100 rounded-lg border border-slate-200">
-              {TTS_MODELS.map((m) => {
+              {TTS_MODELS.filter((m) => isAvailable(m)).map((m) => {
                 const o = overrides.tts[m.id]
                 return (
                   <div key={m.id} className="flex items-center gap-3 px-3 py-2.5">

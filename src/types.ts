@@ -1,39 +1,34 @@
-export interface LLMModel {
+/** Fields shared by every catalog row */
+export interface ModelBase {
+  /** Stable id: price overrides and share links are keyed by it, so never rename one */
   id: string
   provider: string
   name: string
+  /** preview / pre-release / experimental model */
+  preview?: boolean
+  notes?: string
+  sourceUrl?: string
+  /** Announced API shutdown (YYYY-MM-DD). The model is hidden from this date on. */
+  retiresOn?: string
+}
+
+export interface LLMModel extends ModelBase {
   /** USD per 1M input tokens */
   inputPerM: number
   /** USD per 1M output tokens */
   outputPerM: number
   /** USD per 1M cached input tokens, when published */
   cachedInputPerM?: number
-  /** preview / pre-release / experimental model */
-  preview?: boolean
-  notes?: string
-  sourceUrl?: string
 }
 
-export interface STTModel {
-  id: string
-  provider: string
-  name: string
+export interface STTModel extends ModelBase {
   /** USD per minute of audio */
   perMinute: number
-  preview?: boolean
-  notes?: string
-  sourceUrl?: string
 }
 
-export interface TTSModel {
-  id: string
-  provider: string
-  name: string
+export interface TTSModel extends ModelBase {
   /** USD per 1,000 characters synthesized */
   per1kChars: number
-  preview?: boolean
-  notes?: string
-  sourceUrl?: string
 }
 
 export interface Assumptions {
