@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import type { ModelBase } from '../types'
 
 export function Card({ title, action, children }: { title?: string; action?: ReactNode; children: ReactNode }) {
   return (
@@ -51,7 +52,7 @@ export function NumberField({ label, value, onChange, step = 1, min = 0, max, pr
   )
 }
 
-interface SelectFieldProps<T extends { id: string; provider: string; name: string; preview?: boolean }> {
+interface SelectFieldProps<T extends Pick<ModelBase, 'id' | 'provider' | 'name' | 'preview' | 'retiresOn'>> {
   label: string
   options: T[]
   value: string
@@ -59,7 +60,7 @@ interface SelectFieldProps<T extends { id: string; provider: string; name: strin
   detail?: string
 }
 
-export function SelectField<T extends { id: string; provider: string; name: string; preview?: boolean }>({
+export function SelectField<T extends Pick<ModelBase, 'id' | 'provider' | 'name' | 'preview' | 'retiresOn'>>({
   label,
   options,
   value,
@@ -83,6 +84,7 @@ export function SelectField<T extends { id: string; provider: string; name: stri
                 <option key={o.id} value={o.id}>
                   {o.name}
                   {o.preview && !o.name.toLowerCase().includes('preview') ? ' · preview' : ''}
+                  {o.retiresOn ? ` · retires ${o.retiresOn}` : ''}
                 </option>
               ))}
           </optgroup>

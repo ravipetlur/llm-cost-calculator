@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Validate price catalog
+        run: npm run pricing:validate
+      - name: Catalog diff vs base branch
+        if: github.event_name == 'pull_request'
+        run: npm run -s pricing:diff -- "origin/${{ github.base_ref }}" >> "$GITHUB_STEP_SUMMARY"
+      - run: npm run build
