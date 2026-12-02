@@ -68,3 +68,4 @@ If a provider's sources moved, or a conversion assumption changed, update `docs/
 - Branch: `pricing/refresh-YYYY-MM-DD`. Commit message: `Pricing refresh YYYY-MM-DD: <n> repriced, <n> added, <n> removed`.
 - Open a PR against `main`. In the body, include the `pricing:diff` output, evidence links for each change, the unverified list and upcoming dates. CI re-runs validation and posts the diff to the job summary.
 - If the research found **no catalog changes**, skip the PR. Report "verified, no changes" with the unverified list, and leave the catalog as it is.
+- **Weekly scheduled run only:** once every CI check on the PR has passed, squash-merge it. Merging deploys the site. If CI fails, fix the cause and push again. If you cannot fix it, leave the PR open, add a comment explaining the failure, and do not merge. A manual `/refresh-pricing` run stops after opening the PR unless the user asks for a merge.
