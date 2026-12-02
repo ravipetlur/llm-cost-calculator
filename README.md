@@ -34,9 +34,21 @@ Every assumption is editable in the **Call assumptions** panel. The headline sho
 
 ## Pricing data
 
-Default list prices live in [src/data/pricing.ts](src/data/pricing.ts) with source URLs and an as-of date. Use the **Settings** pane (gear icon) to override any rate with contracted/enterprise pricing — overrides persist in localStorage and show a `custom` badge; reset per row or all at once.
+Default list prices live in [src/data/pricing.ts](src/data/pricing.ts), one row per model, each with a provider source link. Use the **Settings** pane (gear icon) to override any rate with contracted/enterprise pricing — overrides persist in localStorage and show a `custom` badge; reset per row or all at once.
 
-The [September 14, 2026 pricing review](docs/pricing-2026-09-14.md) records coverage, provider sources, removals, upcoming shutdowns, and the assumptions used for token-billed speech and subscription rates. Models remain available until their announced shutdown; saved selections for removed models fall back to the calculator defaults.
+- [Pricing methodology](docs/pricing-methodology.md): what's covered, which tier/context band is used, derived-rate formulas for token-billed speech, and the official source for every provider.
+- [Pricing changelog](docs/pricing-changelog.md): what each refresh changed, with evidence links.
+- Models with an announced shutdown carry a `retiresOn` date: the dropdown shows it, and the model disappears on that day even if the catalog hasn't been refreshed yet. Saved selections for removed or retired models fall back to the calculator defaults.
+
+### Keeping it current
+
+```sh
+npm run pricing:validate              # sanity checks (CI runs this on every PR and deploy)
+npm run pricing:validate -- --strict  # also fail on stale data: past shutdowns, ended promos
+npm run pricing:diff -- origin/main   # markdown table of price/model changes vs a git ref
+```
+
+A weekly scheduled Claude Code agent follows the [refresh-pricing playbook](.claude/skills/refresh-pricing/SKILL.md): re-verify every rate against official sources, add new models, drop retired ones, pass strict validation, and open a PR with the diff and evidence. Run the same procedure by hand with `/refresh-pricing` in Claude Code.
 
 ## Sharing
 
