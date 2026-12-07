@@ -2,6 +2,34 @@
 
 Newest first. Each entry records one catalog refresh: what changed, the provider evidence for it, what could not be verified, and the shutdown and promotion dates coming up. The rules every refresh follows are in [pricing-methodology.md](pricing-methodology.md). Entries before December 2026 are in [pricing-2026-09-14.md](pricing-2026-09-14.md) and the git history.
 
+## 2026-12-07
+
+**Partial refresh: 1 row removed, 0 repriced, 0 added.** The weekly run could reach only Anthropic's pricing/deprecation pages and the Google Cloud Speech-to-Text and Text-to-Speech pricing pages. Every other official host failed DNS or proxy checks, so those rows were left unchanged and are unverified. `PRICING_AS_OF` is deliberately not bumped, because most of the catalog was not re-verified.
+
+### Verified, no change
+- Anthropic: all 14 rows match https://platform.claude.com/docs/en/about-claude/pricing; Opus 4.5 `retiresOn` 2027-01-22 confirmed at https://platform.claude.com/docs/en/about-claude/model-deprecations.
+- Google Cloud TTS (7 rows) and STT (5 rows), plus the Gemini TTS token rates published on https://cloud.google.com/text-to-speech/pricing.
+
+### Removed
+- `google-gemini-omni-1-1-flash`: `retiresOn` 2026-12-03 has passed (the row's note says requests route to Omni 1.2 Flash from that date). The shutdown date was recorded in the 2026-12-02 refresh. It was not re-confirmed against ai.google.dev this week because that host is unreachable.
+
+### Unverified (official hosts unreachable)
+- OpenAI (all rows): developers.openai.com
+- Google Gemini API rows (LLM, STT, Live, `google-gemini-*-tts` lifecycle): ai.google.dev
+- Mistral, Cerebras, Groq (all rows): docs.mistral.ai, inference-docs.cerebras.ai, console.groq.com
+- Together, Fireworks, DeepInfra (all rows): docs.together.ai, docs.fireworks.ai, deepinfra.com
+- Azure, Deepgram, ElevenLabs (all rows): azure.microsoft.com, deepgram.com, elevenlabs.io
+- Cartesia, Soniox, Sarvam (all rows): docs.cartesia.ai, soniox.com, docs.sarvam.ai
+- No new-model discovery was possible for any of these providers.
+
+### Upcoming dates
+- 2026-12-09: Together `deepseek-v4-pro-0813`, `gpt-oss-120b`
+- 2026-12-11: OpenAI GPT-5, GPT-5 mini, GPT-5 nano, o3, o3-pro (and GPT-5 pro)
+- 2026-12-15: Soniox stt-rt-v5, stt-async-v5
+- 2026-12-18: Gemini 3.1 Flash TTS preview and Gemini 2.5 TTS preview endpoints
+- 2026-12-31: Mistral Codestral shutdown; Sarvam introductory pricing (105B, 105B conversations, DeepSeek V4.1 Flash 1017); Gemini 3.8 Flash/Flash-Lite TTS promo ends (rates become $1/$18 and $1/$12 per 1M, i.e. 0.03025 and 0.02025 per 1k chars); Azure MAI-Transcribe-2 launch price; Deepgram Flux TTS credit match
+- 2027-02-13: Deepgram Nova-3/Flux PAYG promo
+
 ## 2026-12-02
 
 **335 rows (201 LLM, 78 STT, 56 TTS), up from 281.** All 16 providers were re-checked against official sources: 105 rows added, 51 removed, 26 repriced, and 70 others edited for notes, lifecycle dates or source links. This refresh also adds a structured `retiresOn` date (models hide themselves on their shutdown day), a catalog validator, and the weekly refresh playbook.
