@@ -2,6 +2,30 @@
 
 Newest first. Each entry records one catalog refresh: what changed, the provider evidence for it, what could not be verified, and the shutdown and promotion dates coming up. The rules every refresh follows are in [pricing-methodology.md](pricing-methodology.md). Entries before December 2026 are in [pricing-2026-09-14.md](pricing-2026-09-14.md) and the git history.
 
+## 2026-12-21
+
+**Partial refresh: 3 rows removed, 0 repriced, 0 added.** Same network limits as the previous two runs: only Anthropic and Google Cloud hosts were reachable through the agent proxy. All other official hosts returned proxy 403, so those rows are unchanged and unverified. `PRICING_AS_OF` is deliberately not bumped.
+
+### Verified, no change
+- Anthropic: all 14 rows match https://platform.claude.com/docs/en/about-claude/pricing (Opus 4.5 `retiresOn` 2027-01-22 still applies).
+- Google Cloud Speech-to-Text (Chirp 2/3, Chirp, v2 dynamic batch, v1 standard): match https://cloud.google.com/speech-to-text/pricing.
+- Google Cloud Text-to-Speech (Chirp 3 HD, Instant custom, Studio, Neural2, Polyglot, WaveNet, Standard): match https://cloud.google.com/text-to-speech/pricing.
+
+### Removed (announced shutdown dates passed, previously recorded in `retiresOn`)
+- Soniox `stt-rt-v5`, `stt-async-v5`: shutdown 2026-12-15. Not re-confirmed on soniox.com (host blocked).
+- Google Gemini API `Gemini 3.1 Flash TTS` preview: shutdown 2026-12-18. Not re-confirmed on ai.google.dev (host blocked).
+
+### Unverified (official hosts unreachable)
+- OpenAI, Google Gemini API, Mistral, Cerebras, Groq, Together, Fireworks, DeepInfra, Azure, Deepgram, ElevenLabs, Cartesia, Soniox, Sarvam: all remaining rows. No new-model discovery was possible for these.
+
+### Candidate providers / models
+- Anthropic's pricing page lists Claude Mythos 5.2 / 5.1 / 5 (limited availability), not in the catalog. Left for a product decision.
+
+### Upcoming dates
+- 2026-12-31: Mistral Codestral shutdown; Sarvam introductory pricing; Gemini 3.8 Flash/Flash-Lite TTS promo ends (Google Cloud page confirms: rates double from 2027-01-01); Azure MAI-Transcribe-2 launch price; Deepgram Flux TTS credit match
+- 2027-01-22: Anthropic Opus 4.5 shutdown
+- 2027-02-13: Deepgram Nova-3/Flux PAYG promo
+
 ## 2026-12-14
 
 **Partial refresh: 8 rows removed, 0 repriced, 0 added.** Same network limits as the 2026-12-07 run: only Anthropic and Google Cloud hosts were reachable. All other official hosts were blocked by the proxy, so those rows are unchanged and unverified. `PRICING_AS_OF` is deliberately not bumped.
