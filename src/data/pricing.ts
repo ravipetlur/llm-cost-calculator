@@ -72,6 +72,8 @@ export const LLM_MODELS: LLMModel[] = [
 
   // Anthropic
   { id: 'anthropic-claude-fable-5-2', provider: 'Anthropic', name: 'Claude Fable 5.2', inputPerM: 8, outputPerM: 40, cachedInputPerM: 0.2, notes: 'Global API rate; cache writes extra', sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing' },
+  { id: 'anthropic-claude-opus-5-6', provider: 'Anthropic', name: 'Claude Opus 5.6', inputPerM: 4, outputPerM: 20, cachedInputPerM: 0.2, notes: 'Global API rate; cache writes extra', sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing' },
+  { id: 'anthropic-claude-sonnet-5-6', provider: 'Anthropic', name: 'Claude Sonnet 5.6', inputPerM: 2, outputPerM: 10, cachedInputPerM: 0.1, notes: 'Global API rate; cache writes extra', sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing' },
   { id: 'anthropic-claude-opus-5-5', provider: 'Anthropic', name: 'Claude Opus 5.5', inputPerM: 4, outputPerM: 20, cachedInputPerM: 0.2, notes: 'Global API rate; cache writes extra', sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing' },
   { id: 'anthropic-claude-sonnet-5-5', provider: 'Anthropic', name: 'Claude Sonnet 5.5', inputPerM: 2, outputPerM: 10, cachedInputPerM: 0.1, notes: 'Global API rate; cache writes extra', sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing' },
   { id: 'anthropic-claude-haiku-5-5', provider: 'Anthropic', name: 'Claude Haiku 5.5', inputPerM: 0.1, outputPerM: 0.5, cachedInputPerM: 0.01, notes: 'Prompts ≤100k tokens; $0.50/$2.50 ($0.05 cached) above; cache writes extra', sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing' },

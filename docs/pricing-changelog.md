@@ -2,6 +2,30 @@
 
 Newest first. Each entry records one catalog refresh: what changed, the provider evidence for it, what could not be verified, and the shutdown and promotion dates coming up. The rules every refresh follows are in [pricing-methodology.md](pricing-methodology.md). Entries before December 2026 are in [pricing-2026-09-14.md](pricing-2026-09-14.md) and the git history.
 
+## 2026-12-28
+
+**Partial refresh: 0 repriced, 2 added, 0 removed.** Same network limits as the previous runs: only Anthropic and Google Cloud hosts were reachable through the agent proxy (all others returned proxy 403), so subagent fan-out was not useful and the reachable providers were checked directly. All other rows are unchanged and unverified. `PRICING_AS_OF` is deliberately not bumped.
+
+### Added
+- Anthropic `Claude Opus 5.6` (`anthropic-claude-opus-5-6`): $4 input / $20 output / $0.20 cache read per 1M. https://platform.claude.com/docs/en/about-claude/pricing ("Claude Opus 5.6 ... $4 / MTok $20 / MTok ... $0.20 / MTok")
+- Anthropic `Claude Sonnet 5.6` (`anthropic-claude-sonnet-5-6`): $2 / $10 / $0.10 cache read per 1M. Same page.
+
+### Verified, no change
+- Anthropic: all 14 existing rows match https://platform.claude.com/docs/en/about-claude/pricing. Opus 4.5 `retiresOn` 2027-01-22 matches https://platform.claude.com/docs/en/about-claude/model-deprecations.
+- Google Cloud Text-to-Speech (all 7 rows) and Speech-to-Text (Chirp v2 $0.016, dynamic batch $0.003, v1) match https://cloud.google.com/text-to-speech/pricing and https://cloud.google.com/speech-to-text/pricing.
+
+### Unverified (official hosts unreachable)
+- OpenAI, Google Gemini API, Mistral, Cerebras, Groq, Together, Fireworks, DeepInfra, Azure, Deepgram, ElevenLabs, Cartesia, Soniox, Sarvam: all rows. No new-model discovery was possible.
+
+### Candidate providers / models
+- Anthropic lists Claude Mythos 5.2 / 5.1 / 5 (limited availability), not in the catalog. Left for a product decision.
+
+### Upcoming dates
+- 2026-12-31: Mistral Codestral shutdown; DeepInfra phi-4 deprecation; Sarvam introductory pricing; Gemini 3.6/3.8 Flash and Flash-Lite TTS promos end (rates double 2027-01-01); Azure MAI-Transcribe-2 launch price
+- 2027-01-06: OpenAI TTS-1 / TTS-1 HD / GPT-4o mini TTS shutdown; 2027-01-14: GPT-4.1 / 4o family shutdown
+- 2027-01-22: Anthropic Opus 4.5 shutdown (replacements: Opus 5.6 or 5.5)
+- 2027-02-13: Deepgram Nova-3/Flux PAYG promo end
+
 ## 2026-12-21
 
 **Partial refresh: 3 rows removed, 0 repriced, 0 added.** Same network limits as the previous two runs: only Anthropic and Google Cloud hosts were reachable through the agent proxy. All other official hosts returned proxy 403, so those rows are unchanged and unverified. `PRICING_AS_OF` is deliberately not bumped.
